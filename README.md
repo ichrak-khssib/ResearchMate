@@ -234,11 +234,11 @@ The application will open in your browser.
 
 ---
 
-## 🎥 Project Demonstration
+🎥 Project Demonstration
 
-Watch the demo video to discover ResearchMate's main features and workflow.
+Watch the demonstration video to explore ResearchMate's main features, including scientific paper summarization, intelligent question answering, paper comparison, and literature synthesis.
 
-[Watch ResearchMate Demo](ResearchMate_Demo.mp4)
+[▶ Watch ResearchMate Demo](https://drive.google.com/file/d/17mFQO4dXSUloTK8kyprsC-Z4r8QRoHnc/view?usp=sharing)
 ---
 
 ##  Future Improvements
