@@ -1,145 +1,153 @@
+# 📚 ResearchMate – Assistant Intelligent pour la Recherche Scientifique
 
-# 📚 ResearchMate – AI Scientific Research Assistant
+**ResearchMate** est un assistant intelligent basé sur l'intelligence artificielle, conçu pour aider les étudiants et les chercheurs à comprendre, analyser et comparer efficacement des articles scientifiques.
 
-**ResearchMate** is an AI-powered scientific research assistant designed to help students and researchers understand, analyze, and compare scientific papers efficiently.
-
-The application combines PDF text extraction, information retrieval, and Large Language Models (LLMs) to provide summaries, answer questions, compare research papers, and generate comprehensive scientific literature syntheses.
-
----
-
-## 🎯 Project Objectives
-
-The main objective of ResearchMate is to simplify the process of scientific literature analysis by providing an intelligent platform that can:
-
-- Extract and process information from scientific PDF documents.
-- Generate structured summaries of scientific papers.
-- Identify research problems, objectives, methodologies, contributions, and results.
-- Answer questions based on the content of uploaded scientific papers.
-- Compare multiple scientific papers and highlight their similarities and differences.
-- Generate comprehensive scientific literature syntheses.
-- Provide source references to help users identify the origin of information.
-
-## ✨ Main Features
-
-### 1. Multiple PDF Upload
-- Upload multiple scientific PDF documents.
-- Extract text from each document.
-- Display document information, including page and chunk counts.
-
-### 2. Scientific Paper Summarization
-Generate structured summaries containing:
-- Research Problem
-- Objectives
-- Methodology
-- Main Contributions
-- Results and Conclusions
-- Limitations
-
-### 3. Intelligent Question Answering (RAG)
-- Ask questions about uploaded scientific papers.
-- Retrieve relevant text chunks using a TF-IDF-based retrieval approach and cosine similarity.
-- Generate contextual answers using the Gemini LLM.
-- Display source information, including paper names and page references.
-
-### 4. Research Paper Comparison
-Compare at least two scientific papers based on:
-- Research problems and objectives.
-- Methodological approaches.
-- Main contributions.
-- Experimental results.
-- Similarities and differences.
-- Limitations.
-
-### 5. Scientific Literature Synthesis
-Generate a comprehensive synthesis combining information from multiple scientific papers, including:
-- Research context.
-- Research problems and objectives.
-- Methodological approaches.
-- Main findings and contributions.
-- Similarities and differences.
-- Research gaps and limitations.
-- Overall scientific synthesis.
-- Future perspectives.
-
-### 6. Downloadable Results
-Download the generated scientific literature synthesis in Markdown format.
+L'application combine l'extraction de texte à partir de fichiers PDF, la recherche d'informations et les grands modèles de langage (LLM) afin de générer des résumés, répondre aux questions, comparer des articles scientifiques et produire des synthèses bibliographiques complètes.
 
 ---
 
-## 🏗️ System Architecture
+## 🎯 Objectifs du Projet
 
-ResearchMate follows a simplified Retrieval-Augmented Generation (RAG) architecture.
+L'objectif principal de ResearchMate est de simplifier le processus d'analyse de la littérature scientifique en proposant une plateforme intelligente capable de :
 
-The system is composed of the following stages:
+- Extraire et traiter les informations contenues dans des documents scientifiques au format PDF.
+- Générer des résumés structurés d'articles scientifiques.
+- Identifier les problématiques de recherche, les objectifs, les méthodologies, les contributions et les résultats.
+- Répondre aux questions en se basant sur le contenu des articles scientifiques importés.
+- Comparer plusieurs articles scientifiques et mettre en évidence leurs similitudes et leurs différences.
+- Générer des synthèses bibliographiques complètes.
+- Fournir des références aux sources afin de permettre aux utilisateurs d'identifier l'origine des informations.
 
-1. **PDF Upload:** Users upload one or more scientific papers.
-2. **Text Extraction:** PyMuPDF extracts text page by page.
-3. **Text Chunking:** Extracted text is divided into smaller overlapping chunks.
-4. **Text Representation:** A custom TF-IDF-like approach creates numerical representations of text chunks.
-5. **Information Retrieval:** Cosine similarity identifies the most relevant chunks according to the user's question.
-6. **Context Construction:** Retrieved chunks are combined with their paper names and page references.
-7. **LLM Generation:** Gemini generates answers and scientific analyses using the retrieved context.
-8. **Presentation:** Streamlit displays the generated results through an interactive interface.
+## ✨ Fonctionnalités Principales
 
-### Architecture Workflow
+### 1. Importation de Plusieurs Fichiers PDF
+
+- Importer plusieurs documents scientifiques au format PDF.
+- Extraire le texte de chaque document.
+- Afficher les informations relatives aux documents, notamment le nombre de pages et de segments de texte (chunks).
+
+### 2. Résumé d'Articles Scientifiques
+
+Générer des résumés structurés comprenant :
+
+- Problématique de recherche.
+- Objectifs.
+- Méthodologie.
+- Contributions principales.
+- Résultats et conclusions.
+- Limites de l'étude.
+
+### 3. Système Intelligent de Questions-Réponses (RAG)
+
+- Poser des questions concernant les articles scientifiques importés.
+- Récupérer les segments de texte pertinents à l'aide d'une approche de recherche basée sur TF-IDF et la similarité cosinus.
+- Générer des réponses contextuelles à l'aide du modèle de langage Gemini.
+- Afficher les informations relatives aux sources, notamment les noms des articles et les numéros de page.
+
+### 4. Comparaison d'Articles Scientifiques
+
+Comparer au moins deux articles scientifiques selon les critères suivants :
+
+- Problématiques et objectifs de recherche.
+- Approches méthodologiques.
+- Contributions principales.
+- Résultats expérimentaux.
+- Similitudes et différences.
+- Limites des études.
+
+### 5. Synthèse de la Littérature Scientifique
+
+Générer une synthèse complète combinant les informations issues de plusieurs articles scientifiques, comprenant :
+
+- Contexte de recherche.
+- Problématiques et objectifs de recherche.
+- Approches méthodologiques.
+- Principaux résultats et contributions.
+- Similitudes et différences.
+- Lacunes de recherche et limites.
+- Synthèse scientifique globale.
+- Perspectives futures.
+
+### 6. Téléchargement des Résultats
+
+Télécharger la synthèse de la littérature scientifique générée au format Markdown.
+
+---
+
+## 🏗️ Architecture du Système
+
+ResearchMate adopte une architecture simplifiée de génération augmentée par récupération d'informations (*Retrieval-Augmented Generation – RAG*).
+
+Le système est composé des étapes suivantes :
+
+1. **Importation des PDF :** L'utilisateur importe un ou plusieurs articles scientifiques.
+2. **Extraction du texte :** PyMuPDF extrait le texte page par page.
+3. **Segmentation du texte :** Le texte extrait est divisé en segments plus petits avec chevauchement.
+4. **Représentation du texte :** Une approche personnalisée de type TF-IDF permet de créer des représentations numériques des segments de texte.
+5. **Recherche d'informations :** La similarité cosinus permet d'identifier les segments les plus pertinents par rapport à la question de l'utilisateur.
+6. **Construction du contexte :** Les segments récupérés sont regroupés avec les noms des articles et les références aux pages correspondantes.
+7. **Génération par LLM :** Gemini génère des réponses et des analyses scientifiques à partir du contexte récupéré.
+8. **Présentation des résultats :** Streamlit affiche les résultats générés à travers une interface interactive.
+
+### Flux de l'Architecture
 
 ```text
-        Scientific PDF Papers
-                 |
-                 v
-          PDF Text Extraction
+       Articles Scientifiques PDF
+                  |
+                  v
+          Extraction du Texte
               (PyMuPDF)
-                 |
-                 v
-           Text Chunking
-          (Overlap Strategy)
-                 |
-                 v
-       TF-IDF-like Representation
-                 |
-                 v
-         Similarity Retrieval
-          (Cosine Similarity)
-                 |
-                 v
-         Relevant Text Chunks
-                 |
-                 v
-        Context Construction
-                 |
-                 v
-          Gemini LLM API
-                 |
-                 v
-       Generated Research Results
-                 |
-                 v
-          Streamlit Interface
+                  |
+                  v
+          Segmentation du Texte
+         (Stratégie de Chevauchement)
+                  |
+                  v
+       Représentation de type TF-IDF
+                  |
+                  v
+          Recherche par Similarité
+          (Similarité Cosinus)
+                  |
+                  v
+         Segments de Texte Pertinents
+                  |
+                  v
+          Construction du Contexte
+                  |
+                  v
+             API Gemini LLM
+                  |
+                  v
+        Résultats de Recherche Générés
+                  |
+                  v
+          Interface Streamlit
 ```
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Technologies Utilisées
 
-| Technology | Purpose |
+| Technologie | Utilisation |
 |---|---|
-| Python | Main programming language |
-| Streamlit | Interactive web application |
-| PyMuPDF | PDF text extraction |
-| Google Gemini API | AI-powered text generation and analysis |
-| TF-IDF-like Representation | Text representation and retrieval |
-| Cosine Similarity | Finding relevant text chunks |
-| Python-dotenv | Environment variable management |
+| Python | Langage de programmation principal |
+| Streamlit | Développement de l'application web interactive |
+| PyMuPDF | Extraction du texte à partir des fichiers PDF |
+| Google Gemini API | Génération et analyse de texte par intelligence artificielle |
+| Représentation de type TF-IDF | Représentation et recherche de texte |
+| Similarité cosinus | Identification des segments de texte pertinents |
+| Python-dotenv | Gestion des variables d'environnement |
 
-### AI Approach
+### Approche d'Intelligence Artificielle
 
-ResearchMate uses a pre-trained Large Language Model through the Gemini API, combined with a retrieval mechanism.
+ResearchMate utilise un grand modèle de langage pré-entraîné (*Large Language Model – LLM*) via l'API Gemini, associé à un mécanisme de récupération d'informations.
 
-The project does not train an LLM from scratch or perform fine-tuning. Instead, it uses retrieved scientific paper excerpts as context to generate grounded responses.
+Le projet n'entraîne pas un LLM à partir de zéro et n'effectue pas de *fine-tuning*. Il utilise plutôt des extraits pertinents des articles scientifiques récupérés comme contexte afin de générer des réponses fondées sur les documents importés.
 
 ---
 
-## 📁 Project Structure
+## 📁 Structure du Projet
 
 ```text
 ResearchMate/
@@ -166,105 +174,105 @@ ResearchMate/
     └── uploaded_papers/
 ```
 
-### Main Modules
+### Principaux Modules
 
-- **app.py:** Main Streamlit application and user interface.
-- **pdf_processor.py:** Extracts text from PDF documents.
-- **text_processor.py:** Splits extracted text into overlapping chunks.
-- **embedding_processor.py:** Implements text representation and similarity-based retrieval.
-- **llm_processor.py:** Handles question answering using the Gemini API.
-- **summary_processor.py:** Implements paper summarization, comparison, and literature synthesis.
+- **app.py :** Application principale Streamlit et interface utilisateur.
+- **pdf_processor.py :** Extraction du texte à partir des documents PDF.
+- **text_processor.py :** Division du texte extrait en segments avec chevauchement.
+- **embedding_processor.py :** Implémentation de la représentation du texte et de la recherche basée sur la similarité.
+- **llm_processor.py :** Gestion du système de questions-réponses à l'aide de l'API Gemini.
+- **summary_processor.py :** Implémentation du résumé, de la comparaison des articles et de la synthèse bibliographique.
 
 ---
 
-## ⚙️ Installation and Setup
+## ⚙️ Installation et Configuration
 
-### 1. Clone the Repository
+### 1. Cloner le Dépôt
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ichrak-khssib/ResearchMate.git
 cd ResearchMate
 ```
 
-### 2. Create a Virtual Environment
+### 2. Créer un Environnement Virtuel
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
+Activer l'environnement virtuel :
 
-**Windows PowerShell:**
+**Windows PowerShell :**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS:**
+**Linux / macOS :**
 
 ```bash
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Installer les Dépendances
 
 ```bash
 python -m pip install streamlit pymupdf python-dotenv google-genai
 ```
 
-### 4. Configure the Gemini API Key
+### 4. Configurer la Clé API Gemini
 
-Create a `.env` file in the project root directory:
+Créer un fichier `.env` à la racine du projet :
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Replace `your_gemini_api_key` with your own Gemini API key.
+Remplacer `your_gemini_api_key` par votre propre clé API Gemini.
 
-**Important:** Never publish your API key or commit your `.env` file to GitHub.
+**Important :** Ne publiez jamais votre clé API et n'ajoutez jamais votre fichier `.env` à GitHub.
 
-### 5. Run the Application
+### 5. Lancer l'Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+L'application s'ouvrira dans votre navigateur.
 
 ---
 
-🎥 Project Demonstration
+## 🎥 Démonstration du Projet
 
-Watch the demonstration video to explore ResearchMate's main features, including scientific paper summarization, intelligent question answering, paper comparison, and literature synthesis.
+Regardez la vidéo de démonstration pour découvrir les principales fonctionnalités de ResearchMate, notamment le résumé d'articles scientifiques, le système intelligent de questions-réponses, la comparaison d'articles et la synthèse bibliographique.
 
-[▶ Watch ResearchMate Demo](https://drive.google.com/file/d/17mFQO4dXSUloTK8kyprsC-Z4r8QRoHnc/view?usp=sharing)
----
-
-##  Future Improvements
-
-Potential improvements include:
-
-- Integration of semantic embeddings for improved retrieval.
-- Integration of a vector database such as ChromaDB.
-- More advanced document citation and reference validation.
-- Exporting reports to PDF and DOCX.
-- Support for additional document formats.
-- Improved multilingual scientific analysis.
+[▶ Voir la démonstration de ResearchMate](https://drive.google.com/file/d/17mFQO4dXSUloTK8kyprsC-Z4r8QRoHnc/view?usp=sharing)
 
 ---
 
-##  Project Information
+## 🚀 Améliorations Futures
 
-**Project Name:** ResearchMate – AI Scientific Research Assistant
+Les améliorations envisagées comprennent :
 
-**Project Type:** Individual Academic Project
+- Intégration d'embeddings sémantiques pour améliorer la pertinence de la recherche.
+- Intégration d'une base de données vectorielle telle que ChromaDB.
+- Amélioration des citations et de la validation des références bibliographiques.
+- Exportation des rapports aux formats PDF et DOCX.
+- Prise en charge de formats de documents supplémentaires.
+- Amélioration de l'analyse scientifique multilingue.
 
-**Course:** Advanced Artificial Intelligence
+---
 
-**Institution:** École Nationale des Sciences et Technologies Avancées de Borj Cédria (ENSTAB)
+## 🎓 Informations sur le Projet
 
-**Academic Year:** 2026–2027
+**Nom du projet :** ResearchMate – Assistant Intelligent pour la Recherche Scientifique
 
-**Supervisor:** Amira Echtioui
+**Type de projet :** Projet académique individuel
 
+**Cours :** Intelligence Artificielle Avancée (*Advanced Artificial Intelligence*)
+
+**Établissement :** École Nationale des Sciences et Technologies Avancées de Borj Cédria (ENSTAB)
+
+**Année universitaire :** 2026–2027
+
+**Encadrante :** Amira Echtioui
